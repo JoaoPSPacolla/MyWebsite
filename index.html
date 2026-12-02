@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>João · Meu site</title>
+  <link rel="stylesheet" href="style/index.css">
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <main class="capa">
+    <div class="foto">
+      <!-- Para usar sua foto, troque o <span> abaixo por: <img src="sua-foto.jpg" alt="Foto de João"> -->
+      <span class="placeholder" aria-label="Espaço para a foto de João">J</span>
+    </div>
+    <section class="texto">
+      <h1>Olá, meu nome é João e seja bem-vindo ao meu site!</h1>
+      <p>Esse é um espaço dedicado a contar quem sou eu, mostrando minha história, meus hobbies, projetos, experiências e muito mais.</p>
+      <p>Caso algo te chame atenção e queira falar comigo, pode seguir para a página de <a class="contato" href="#contato">contato</a> e me enviar um email, ou chamar pelas redes sociais.</p>
+    </section>
+  </main>
+
+  <!-- Inicio da linha do tempo -->
+  <section class="linha-do-tempo" id="historia" aria-labelledby="titulo-historia">
+    <h2 id="titulo-historia">Minha linha do tempo</h2>
+    <ol class="eventos">
+
+      <!-- Evento em destaque: ao clicar, abre o carrossel de fotos -->
+      <li class="evento grande" data-abrir="nascimento" role="button" tabindex="0" aria-label="14/10/2004 - Game Start. Abrir fotos">
+        <div class="marcador foto-evento">
+          <!-- Para usar uma foto: troque o <span> por <img src="..." alt="..."> -->
+          <span>Foto</span>
+        </div>
+        <div class="conteudo">
+          <h3>14/10/2004 - Game Start</h3>
+          <p>Nasci em outubro de 2004 numa cidade chamada Limeira, do interior de São Paulo.</p>
+          <span class="dica">Ver fotos</span>
+        </div>
+      </li>
+
+      <!-- Modelo de evento simples (bolinha + texto). Copie este bloco para cada novo acontecimento. -->
+      <li class="evento">
+        <div class="marcador ponto-evento" aria-hidden="true"></div>
+        <div class="conteudo">
+          <h3>00/00/0000 - Próximo acontecimento</h3>
+          <p>Aqui entra o texto do próximo momento da sua história.</p>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <dialog class="carrossel" id="carrossel" aria-labelledby="carrossel-titulo">
+    <div class="interno">
+      <div class="topo-carrossel">
+        <h2 id="carrossel-titulo"></h2>
+        <button type="button" class="botao simples" id="fechar">Fechar</button>
+      </div>
+      <div class="palco" id="palco"></div>
+      <p class="legenda" id="legenda" aria-live="polite"></p>
+      <div class="controles">
+        <button type="button" class="botao" id="anterior" aria-label="Foto anterior">Anterior</button>
+        <div class="pontos" id="pontos"></div>
+        <button type="button" class="botao" id="proxima" aria-label="Próxima foto">Próxima</button>
+      </div>
+    </div>
+  </dialog>
+  <!-- Fim da linha do tempo -->
+</body>
+</html>

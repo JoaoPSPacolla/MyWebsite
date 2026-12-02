@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>João · Meu site</title>
+<style>
+  :root {
+    --bg: #f3f0e8;
+    --ink: #1f2a2e;
+    --muted: #55656b;
+    --accent: #2f6f73;
+    --accent-ink: #ffffff;
+    --ring: #c9d9d6;
+    --photo-bg: #dfe8e5;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151b1d;
+      --ink: #eef2f1;
+      --muted: #a3b2b6;
+      --accent: #7cc4c0;
+      --accent-ink: #0f1a1b;
+      --ring: #2c3a3d;
+      --photo-bg: #22302f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151b1d; --ink: #eef2f1; --muted: #a3b2b6; --accent: #7cc4c0;
+    --accent-ink: #0f1a1b; --ring: #2c3a3d; --photo-bg: #22302f; color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    padding: 0 1.5rem;
+  }
+  .capa {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 4.5rem);
+    max-width: 62rem;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 2rem 0;
+  }
+  .foto {
+    flex: 0 0 auto;
+    width: clamp(180px, 28vw, 320px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--photo-bg);
+    outline: 3px solid var(--ring);
+    outline-offset: 8px;
+    display: grid;
+    place-items: center;
+  }
+  .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .foto .placeholder {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .texto { max-width: 36rem; }
+  h1 {
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  p {
+    font-size: clamp(1.05rem, 1.7vw, 1.2rem);
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  a.contato {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  @media (max-width: 720px) {
+    .capa { flex-direction: column; text-align: center; }
+  }
+
+  /* ---------- Linha do tempo ---------- */
+  .linha-do-tempo {
+    --col: clamp(84px, 18vw, 140px);
+    max-width: 62rem;
+    margin: 0 auto;
+    padding: 2rem 0 5rem;
+  }
+  .linha-do-tempo > h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    margin: 0 0 2.5rem;
+  }
+  .eventos { list-style: none; margin: 0; padding: 0; }
+  .evento {
+    --cy: calc(0.35rem + 9px);
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--col) 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+    align-items: start;
+    padding-bottom: 2.75rem;
+  }
+  .evento:last-child { padding-bottom: 0; }
+  .evento::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--col) / 2 - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--ring);
+  }
+  .evento:first-child::before { top: calc(var(--col) / 2); }
+  .evento:last-child::before { bottom: auto; height: var(--cy); }
+  .evento:first-child:last-child::before { display: none; }
+  .evento.grande { --cy: calc(var(--col) / 2); }
+  .evento:first-child:not(:last-child)::before { height: auto; bottom: 0; }
+
+  .marcador {
+    position: relative;
+    z-index: 1;
+    justify-self: center;
+    border-radius: 50%;
+  }
+  .ponto-evento {
+    width: 18px;
+    height: 18px;
+    margin-top: 0.35rem;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--bg);
+  }
+  .foto-evento {
+    width: var(--col);
+    aspect-ratio: 1;
+    background: var(--photo-bg);
+    outline: 3px solid var(--ring);
+    outline-offset: 5px;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+    font-size: 0.95rem;
+    font-weight: 600;
+    overflow: hidden;
+  }
+  .foto-evento img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .conteudo { max-width: 34rem; }
+  .conteudo h3 {
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 600;
+    margin: 0 0 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--ring);
+    max-width: 22rem;
+  }
+  .conteudo p { margin: 0 0 0.5rem; }
+  .dica { color: var(--accent); font-weight: 600; font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; }
+
+  .evento[data-abrir] { cursor: pointer; }
+  .evento[data-abrir]:hover h3 { color: var(--accent); }
+  .evento[data-abrir]:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 6px; }
+
+  /* ---------- Carrossel (janela) ---------- */
+  dialog.carrossel {
+    border: 1px solid var(--ring);
+    border-radius: 12px;
+    padding: 0;
+    width: min(92vw, 40rem);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  dialog.carrossel::backdrop { background: rgba(0, 0, 0, 0.6); }
+  .interno { padding: 1rem; }
+  .topo-carrossel { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+  .topo-carrossel h2 { font-size: 1.1rem; margin: 0; font-weight: 600; }
+  .palco {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--photo-bg);
+    display: grid;
+    place-items: center;
+    touch-action: pan-y;
+  }
+  .palco img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .palco .vazio { color: var(--muted); text-align: center; padding: 1rem; }
+  .legenda { color: var(--muted); margin: 0.75rem 0 0; min-height: 1.5em; }
+  .controles { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-top: 0.75rem; }
+  .pontos { display: flex; gap: 0.5rem; }
+  .ponto {
+    width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--ring); cursor: pointer;
+  }
+  .ponto[aria-current="true"] { background: var(--accent); }
+  .botao {
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  .botao.simples { background: transparent; color: var(--ink); border: 1px solid var(--ring); }
+  .botao:focus-visible, .ponto:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+</style>
+</head>
+<body>
+  <main class="capa">
+    <div class="foto">
+      <!-- Para usar sua foto, troque o <span> abaixo por: <img src="sua-foto.jpg" alt="Foto de João"> -->
+      <span class="placeholder" aria-label="Espaço para a foto de João">J</span>
+    </div>
+    <section class="texto">
+      <h1>Olá, meu nome é João e seja bem-vindo ao meu site!</h1>
+      <p>Esse é um espaço dedicado a contar quem sou eu, mostrando minha história, meus hobbies, projetos, experiências e muito mais.</p>
+      <p>Caso algo te chame atenção e queira falar comigo, pode seguir para a página de <a class="contato" href="#contato">contato</a> e me enviar um email, ou chamar pelas redes sociais.</p>
+    </section>
+  </main>
+
+  <section class="linha-do-tempo" id="historia" aria-labelledby="titulo-historia">
+    <h2 id="titulo-historia">Minha linha do tempo</h2>
+    <ol class="eventos">
+
+      <!-- Evento em destaque: ao clicar, abre o carrossel de fotos -->
+      <li class="evento grande" data-abrir="nascimento" role="button" tabindex="0" aria-label="14/10/2004 - Game Start. Abrir fotos">
+        <div class="marcador foto-evento">
+          <!-- Para usar uma foto: troque o <span> por <img src="..." alt="..."> -->
+          <span>Foto</span>
+        </div>
+        <div class="conteudo">
+          <h3>14/10/2004 - Game Start</h3>
+          <p>Nasci em outubro de 2004 numa cidade chamada Limeira, do interior de São Paulo.</p>
+          <span class="dica">Ver fotos</span>
+        </div>
+      </li>
+
+      <!-- Modelo de evento simples (bolinha + texto). Copie este bloco para cada novo acontecimento. -->
+      <li class="evento">
+        <div class="marcador ponto-evento" aria-hidden="true"></div>
+        <div class="conteudo">
+          <h3>00/00/0000 - Próximo acontecimento</h3>
+          <p>Aqui entra o texto do próximo momento da sua história.</p>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <dialog class="carrossel" id="carrossel" aria-labelledby="carrossel-titulo">
+    <div class="interno">
+      <div class="topo-carrossel">
+        <h2 id="carrossel-titulo"></h2>
+        <button type="button" class="botao simples" id="fechar">Fechar</button>
+      </div>
+      <div class="palco" id="palco"></div>
+      <p class="legenda" id="legenda" aria-live="polite"></p>
+      <div class="controles">
+        <button type="button" class="botao" id="anterior" aria-label="Foto anterior">Anterior</button>
+        <div class="pontos" id="pontos"></div>
+        <button type="button" class="botao" id="proxima" aria-label="Próxima foto">Próxima</button>
+      </div>
+    </div>
+  </dialog>
+
+<script>
+(function () {
+  // Cada carrossel é uma lista de fotos. Para adicionar fotos, preencha o campo src.
+  var carrosseis = {
+    nascimento: {
+      titulo: "14/10/2004 - Game Start",
+      fotos: [
+        { src: "", legenda: "Foto 1 - legenda aqui" },
+        { src: "", legenda: "Foto 2 - legenda aqui" },
+        { src: "", legenda: "Foto 3 - legenda aqui" }
+      ]
+    }
+  };
+
+  var dlg = document.getElementById("carrossel");
+  var palco = document.getElementById("palco");
+  var legenda = document.getElementById("legenda");
+  var pontos = document.getElementById("pontos");
+  var titulo = document.getElementById("carrossel-titulo");
+  var fotos = [];
+  var atual = 0;
+
+  function mostrar(i) {
+    atual = (i + fotos.length) % fotos.length;
+    var f = fotos[atual];
+    palco.innerHTML = "";
+    if (f.src) {
+      var img = document.createElement("img");
+      img.src = f.src;
+      img.alt = f.legenda;
+      palco.appendChild(img);
+    } else {
+      var v = document.createElement("div");
+      v.className = "vazio";
+      v.textContent = "Espaço para a foto " + (atual + 1);
+      palco.appendChild(v);
+    }
+    legenda.textContent = f.legenda;
+    for (var k = 0; k < pontos.children.length; k++) {
+      pontos.children[k].setAttribute("aria-current", k === atual ? "true" : "false");
+    }
+  }
+
+  function abrir(chave) {
+    var c = carrosseis[chave];
+    if (!c) return;
+    fotos = c.fotos;
+    titulo.textContent = c.titulo;
+    pontos.innerHTML = "";
+    fotos.forEach(function (_, k) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ponto";
+      b.setAttribute("aria-label", "Ir para a foto " + (k + 1));
+      b.addEventListener("click", function () { mostrar(k); });
+      pontos.appendChild(b);
+    });
+    mostrar(0);
+    dlg.showModal();
+  }
+
+  document.querySelectorAll("[data-abrir]").forEach(function (el) {
+    el.addEventListener("click", function () { abrir(el.getAttribute("data-abrir")); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(el.getAttribute("data-abrir")); }
+    });
+  });
+
+  document.getElementById("anterior").addEventListener("click", function () { mostrar(atual - 1); });
+  document.getElementById("proxima").addEventListener("click", function () { mostrar(atual + 1); });
+  document.getElementById("fechar").addEventListener("click", function () { dlg.close(); });
+
+  // Clicar fora da janela fecha
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+  // Setas do teclado
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") mostrar(atual - 1);
+    if (e.key === "ArrowRight") mostrar(atual + 1);
+  });
+
+  // Deslizar o dedo no celular
+  var x0 = null;
+  palco.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  palco.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+</script>
+</body>
+</html>
